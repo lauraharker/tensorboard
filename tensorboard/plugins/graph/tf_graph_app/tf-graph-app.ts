@@ -118,7 +118,7 @@ class TfGraphApp extends LegacyElementMixin(PolymerElement) {
             render-hierarchy="{{_renderHierarchy}}"
             selected-node="{{selectedNode}}"
             trace-inputs="[[_traceInputs]]"
-            autoExtractNodes="[[_autoExtractNodes]]"
+            auto-extract-nodes="[[_autoExtractNodes]]"
           ></tf-graph-board>
         </div>
       </div>
@@ -201,7 +201,7 @@ class TfGraphApp extends LegacyElementMixin(PolymerElement) {
   _fit() {
     (this.$$('#graphboard') as any).fit();
   }
-  _onDownloadImageRequested(filename: string) {
-    (this.$$('#graphboard') as any).downloadAsImage(filename);
+  _onDownloadImageRequested(event: CustomEvent) {
+    (this.$$('#graphboard') as any).downloadAsImage(event.detail as string);
   }
 }

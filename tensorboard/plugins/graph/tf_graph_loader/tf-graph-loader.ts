@@ -89,7 +89,9 @@ class TfGraphLoader extends LegacyElementMixin(PolymerElement) {
     // Input can change a lot within a microtask.
     // Don't fetch too much too fast and introduce race condition.
     this.debounce('load', () => {
-      const dataset = this.datasets[this.selectedData];
+      // `datasets` is unset when a caller supplies the graph directly (e.g.
+      // `tf-graph-app` in `pbtxt` mode), so there is nothing to fetch.
+      const dataset = this.datasets?.[this.selectedData];
       if (!dataset) return;
       this._parseAndConstructHierarchicalGraph(dataset.path);
     });

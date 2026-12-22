@@ -1,4 +1,4 @@
-load("//tensorboard/defs:defs.bzl", "tf_js_binary", "tf_ts_library")
+load("//tensorboard/defs:defs.bzl", "tf_js_binary", "tf_ng_web_test_suite", "tf_ts_library")
 load("//tensorboard/defs:web.bzl", "tb_combine_html", "tf_web_library")
 
 package(default_visibility = ["//tensorboard:internal"])
@@ -19,6 +19,26 @@ tf_ts_library(
         "//tensorboard/plugins/graph/tf_graph_loader",
         "@npm//@polymer/decorators",
         "@npm//@polymer/polymer",
+    ],
+)
+
+tf_ts_library(
+    name = "tf_graph_app_test_lib",
+    testonly = True,
+    srcs = [
+        "tf_graph_app_test.ts",
+    ],
+    strict_checks = False,
+    deps = [
+        ":tf_graph_app",
+        "@npm//@types/jasmine",
+    ],
+)
+
+tf_ng_web_test_suite(
+    name = "karma_test",
+    deps = [
+        ":tf_graph_app_test_lib",
     ],
 )
 
